@@ -1,0 +1,53 @@
+{
+  "name": "trellis-risk-workflow",
+  "version": "0.2.0",
+  "description": "Risk-tiered Trellis workflow with an ambiguity-first grilling gate for Codex.",
+  "license": "AGPL-3.0-only",
+  "upstream": {
+    "name": "@mindfoldhq/trellis",
+    "repository": "https://github.com/mindfold-ai/trellis",
+    "license": "AGPL-3.0-only"
+  },
+  "compatibility": {
+    "trellisVersions": ["0.5.19", "0.6.7"],
+    "platforms": ["codex"],
+    "powershellMajor": 7,
+    "pythonLauncher": "py -3"
+  },
+  "adapters": [
+    {
+      "trellisVersion": "0.5.19",
+      "path": "adapters/0.5.19/adapter.json"
+    },
+    {
+      "trellisVersion": "0.6.7",
+      "path": "adapters/0.6.7/adapter.json"
+    }
+  ],
+  "coreFiles": [
+    {
+      "source": "core/risk-policy.md",
+      "target": ".trellis/risk-workflow/policy.md",
+      "baseSha256": []
+    },
+    {
+      "source": "core/.agents/skills/trellis-grill/SKILL.md",
+      "target": ".agents/skills/trellis-grill/SKILL.md",
+      "baseSha256": []
+    },
+    {
+      "source": "core/.agents/skills/trellis-grill/agents/openai.yaml",
+      "target": ".agents/skills/trellis-grill/agents/openai.yaml",
+      "baseSha256": []
+    }
+  ],
+  "configPatch": {
+    "session_auto_commit": false
+  },
+  "codexHook": {
+    "event": "UserPromptSubmit",
+    "scriptPath": ".codex/hooks/inject-workflow-state.py",
+    "command": "py -3 -X utf8 .codex/hooks/inject-workflow-state.py",
+    "timeout": 15
+  }
+}

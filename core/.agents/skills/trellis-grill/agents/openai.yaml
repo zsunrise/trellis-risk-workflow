@@ -1,0 +1,7 @@
+interface:
+  display_name: "Trellis Grill"
+  short_description: "需求目标存在实质歧义时持续追问并收敛范围、约束与验收"
+  default_prompt: "Use $trellis-grill to clarify the current ambiguous goal and requirements before planning or implementation."
+
+policy:
+  allow_implicit_invocation: true

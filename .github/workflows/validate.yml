@@ -1,0 +1,35 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        trellis-version: ["0.5.19", "0.6.7"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Trellis
+        shell: pwsh
+        run: npm install -g @mindfoldhq/trellis@${{ matrix.trellis-version }}
+      - name: Test package
+        shell: pwsh
+        run: pwsh -File ./scripts/test-package.ps1
+
+  upgrade:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Test Trellis upgrade adaptation
+        shell: pwsh
+        run: pwsh -File ./scripts/test-upgrade.ps1 -FromVersion 0.5.19 -ToVersion 0.6.7

@@ -1,0 +1,48 @@
+{
+  "trellisVersion": "0.6.7",
+  "upstreamTemplate": "native",
+  "managedFiles": [
+    {
+      "source": "overlay/.trellis/workflow.md",
+      "target": ".trellis/workflow.md",
+      "baseSha256": [
+        "8b226f7ff8e0388a85978c4cc0f7277f49cd06a3ef1275490a4c555430ddec3d"
+      ]
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-start/SKILL.md",
+      "target": ".agents/skills/trellis-start/SKILL.md",
+      "baseSha256": [
+        "ddcb643c43e967dc7e435cb815c9eb00ddab8913190d837d8b9504424f47a81a"
+      ]
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-continue/SKILL.md",
+      "target": ".agents/skills/trellis-continue/SKILL.md",
+      "baseSha256": [
+        "6ee22b56c363c4c3b4e6511d4d1b97d5d123bcb43bbcffa231265749631d4297"
+      ]
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-brainstorm/SKILL.md",
+      "target": ".agents/skills/trellis-brainstorm/SKILL.md",
+      "baseSha256": [
+        "b3b33b61ec46c12293a021e7c6c746c9e4fba2844ee880e5e91370d35057ee6d"
+      ]
+    },
+    {
+      "source": "overlay/.agents/skills/trellis-finish-work/SKILL.md",
+      "target": ".agents/skills/trellis-finish-work/SKILL.md",
+      "baseSha256": [
+        "79e6d165358253a7379cae647bbd50b6bf174a1107f451b768a2bb4ba7cc0b87"
+      ]
+    },
+    {
+      "source": "overlay/.codex/hooks/inject-workflow-state.py",
+      "target": ".codex/hooks/inject-workflow-state.py",
+      "baseSha256": [
+        "0946e5b5c4c154538c1848c25c7f92a76c8ecc863b9a1c0f4b2e03bee071fcd0"
+      ]
+    }
+  ]
+}
